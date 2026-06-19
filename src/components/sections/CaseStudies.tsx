@@ -21,6 +21,7 @@ interface CaseStudy {
   technologies: string[];
   gallery: ProjectGalleryConfig;
   imagePosition: "left" | "right";
+  url?: string;
 }
 
 const caseStudies: CaseStudy[] = [
@@ -45,10 +46,11 @@ const caseStudies: CaseStudy[] = [
       slugs: ["cover", "services", "dashboard"],
     },
     imagePosition: "left",
+    url: "https://www.paolavcastillo.com.ar",
   },
   {
     number: "02",
-    title: "CRM y Gestión de Inventario",
+    title: "Sitio web para constructora y CRM interno",
     problem:
       "La empresa no contaba con herramientas para gestionar inventario y operaciones comerciales.",
     solution:
@@ -74,6 +76,7 @@ const caseStudies: CaseStudy[] = [
       slugs: ["cover", "services", "dashboard"],
     },
     imagePosition: "right",
+    url: "https://grupo-rojim-web-prueba.vercel.app",
   },
   {
     number: "03",
@@ -186,20 +189,25 @@ function CaseStudyItem({ caseStudy, index }: CaseStudyItemProps) {
           </div>
         </div>
 
-        <button
-          type="button"
-          className={cn(
-            buttonVariants({ variant: "secondary", size: "default" }),
-            hoverPremium,
-            "group w-fit"
-          )}
-        >
-          Ver detalles
-          <ArrowRight
-            className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
-            aria-hidden="true"
-          />
-        </button>
+        {caseStudy.url ? (
+          <a
+            href={caseStudy.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Ver detalles de ${caseStudy.title} (abre en nueva pestaña)`}
+            className={cn(
+              buttonVariants({ variant: "secondary", size: "default" }),
+              hoverPremium,
+              "group w-fit"
+            )}
+          >
+            Ver detalles
+            <ArrowRight
+              className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
+              aria-hidden="true"
+            />
+          </a>
+        ) : null}
       </motion.div>
     </article>
   );
